@@ -10,6 +10,7 @@ import ReservationSection from "@/components/ReservationSection";
 import DishDetailModal from "@/components/DishDetailModal";
 import CartDrawer, { CartItem } from "@/components/CartDrawer";
 import RotondaConcierge from "@/components/RotondaConcierge";
+import QuickPortalMenu from "@/components/QuickPortalMenu";
 import { DISHES, Dish } from "@/data/dishes";
 
 export default function HomePage() {
@@ -149,6 +150,7 @@ export default function HomePage() {
       />
 
       <RotondaConcierge onAddToCart={handleAddToCart} />
+      <QuickPortalMenu />
     </div>
   );
 }

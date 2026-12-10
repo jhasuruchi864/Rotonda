@@ -1,5 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
 import { OrderStatus, readQrStore, writeQrStore } from "@/lib/qr-orders-db";
+import {
+  evaluateTier,
+  getOrCreateMember,
+  readLoyaltyStore,
+  writeLoyaltyStore,
+} from "@/lib/loyalty-db";
 
 const ALLOWED_STATUSES = new Set<OrderStatus>([
   "RECEIVED",
@@ -46,6 +52,42 @@ export async function PATCH(
       updatedAt: now,
     };
     await writeQrStore(store);
+
+    // Award loyalty points automatically when order is SERVED
+    if (status === "SERVED" && current.memberEmail) {
+      const loyalty = await readLoyaltyStore();
+      const member = getOrCreateMember(loyalty, current.memberEmail);
+      if (!member.creditedOrderIds.includes(current.id)) {
+        const tierCfg = loyalty.tierConfigs.find((t) => t.tier === member.tier);
+        const rate = tierCfg?.pointsPerDollar ?? 10;
+        const earned = Math.max(1, Math.round(current.total * rate));
+
+        member.creditedOrderIds.push(current.id);
+        member.availablePoints += earned;
+        member.lifetimePoints += earned;
+        member.totalSpent = Number((member.totalSpent + current.total).toFixed(2));
+        member.completedOrders += 1;
+        member.transactions.unshift({
+          id: `TX-${Date.now()}`,
+          type: "EARN",
+          points: earned,
+          description: `Earned from Order ${current.id}`,
+          orderId: current.id,
+          createdAt: now,
+        });
+
+        const newTier = evaluateTier(member.totalSpent, loyalty.tierConfigs);
+        if (newTier !== member.tier) {
+          member.tier = newTier;
+          member.tierHistory.unshift({
+            tier: newTier,
+            reason: `Upgraded after reaching $${member.totalSpent.toFixed(2)} spend`,
+            timestamp: now,
+          });
+        }
+        await writeLoyaltyStore(loyalty);
+      }
+    }
 
     return NextResponse.json({ order: store.orders[idx] });
   } catch {

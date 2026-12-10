@@ -8,6 +8,11 @@ import {
   readQrStore,
   writeQrStore,
 } from "@/lib/qr-orders-db";
+import {
+  getOrCreateMember,
+  readLoyaltyStore,
+  writeLoyaltyStore,
+} from "@/lib/loyalty-db";
 
 const TAX_RATE = 0.08;
 
@@ -123,7 +128,36 @@ export async function POST(req: NextRequest) {
       validatedItems.reduce((sum, i) => sum + i.price * i.quantity, 0).toFixed(2)
     );
     const tax = Number((subtotal * TAX_RATE).toFixed(2));
-    const total = Number((subtotal + tax).toFixed(2));
+
+    const memberEmail =
+      typeof body?.memberEmail === "string" ? body.memberEmail.trim().toLowerCase() : "";
+    const couponCode =
+      typeof body?.couponCode === "string" ? body.couponCode.trim().toUpperCase() : "";
+
+    let discountAmount = 0;
+    let appliedCouponCode: string | undefined;
+
+    if (memberEmail && memberEmail.includes("@")) {
+      const loyalty = await readLoyaltyStore();
+      const member = getOrCreateMember(loyalty, memberEmail);
+      const tierCfg = loyalty.tierConfigs.find((t) => t.tier === member.tier);
+      if (tierCfg && tierCfg.discountPercent > 0) {
+        discountAmount += Number(((subtotal * tierCfg.discountPercent) / 100).toFixed(2));
+      }
+      if (couponCode) {
+        const coupon = member.redeemedCoupons.find(
+          (c) => c.code === couponCode && !c.used
+        );
+        if (coupon) {
+          coupon.used = true;
+          discountAmount += coupon.discountAmount;
+          appliedCouponCode = coupon.code;
+        }
+      }
+      await writeLoyaltyStore(loyalty);
+    }
+
+    const total = Number(Math.max(0, subtotal + tax - discountAmount).toFixed(2));
     const now = new Date().toISOString();
 
     // Compute estimated prep time from actual dish prepTime values
@@ -143,7 +177,10 @@ export async function POST(req: NextRequest) {
       instructions,
       subtotal,
       tax,
+      discountAmount: discountAmount > 0 ? Number(discountAmount.toFixed(2)) : undefined,
       total,
+      memberEmail: memberEmail && memberEmail.includes("@") ? memberEmail : undefined,
+      appliedCouponCode,
       status: "RECEIVED",
       estimatedPrepMinutes,
       statusHistory: [{ status: "RECEIVED", timestamp: now }],

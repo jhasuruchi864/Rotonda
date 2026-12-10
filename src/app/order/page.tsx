@@ -43,6 +43,8 @@ function QrOrderContent() {
 
   const [cart, setCart] = React.useState<{ dish: Dish; quantity: number }[]>([]);
   const [instructions, setInstructions] = React.useState("");
+  const [memberEmail, setMemberEmail] = React.useState("");
+  const [couponCode, setCouponCode] = React.useState("");
   const [submitting, setSubmitting] = React.useState(false);
   const [orderError, setOrderError] = React.useState<string | null>(null);
   const [activeOrder, setActiveOrder] = React.useState<QrOrder | null>(null);
@@ -121,6 +123,8 @@ function QrOrderContent() {
         body: JSON.stringify({
           token,
           instructions,
+          memberEmail: memberEmail.trim() || undefined,
+          couponCode: couponCode.trim() || undefined,
           items: cart.map((i) => ({ dishId: i.dish.id, quantity: i.quantity })),
         }),
       });
@@ -421,6 +425,26 @@ function QrOrderContent() {
                 placeholder="Special cooking instructions..."
                 className="w-full rounded-xl border border-white/15 bg-black/50 p-2.5 text-xs text-[#fcf7ee] placeholder-white/40 focus:border-[#e5a93b] focus:outline-none"
               />
+
+              <div className="space-y-2 rounded-xl border border-[#e2bc73]/20 bg-black/35 p-2.5">
+                <p className="text-[11px] font-semibold text-[#f0d192]">
+                  Royal Membership (Earn Points &amp; Apply Coupon)
+                </p>
+                <input
+                  type="email"
+                  value={memberEmail}
+                  onChange={(e) => setMemberEmail(e.target.value)}
+                  placeholder="Member email (optional)"
+                  className="w-full rounded-lg border border-white/15 bg-black/50 px-2.5 py-1.5 text-xs text-[#fcf7ee] placeholder-white/40 focus:border-[#e5a93b] focus:outline-none"
+                />
+                <input
+                  type="text"
+                  value={couponCode}
+                  onChange={(e) => setCouponCode(e.target.value)}
+                  placeholder="Reward coupon code (e.g. ROY-XXXXX)"
+                  className="w-full rounded-lg border border-white/15 bg-black/50 px-2.5 py-1.5 text-xs text-[#fcf7ee] placeholder-white/40 focus:border-[#e5a93b] focus:outline-none"
+                />
+              </div>
 
               <div className="space-y-1 border-t border-white/10 pt-3 text-xs">
                 <div className="flex justify-between text-white/70">
