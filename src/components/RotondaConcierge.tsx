@@ -124,7 +124,7 @@ export default function RotondaConcierge({ onAddToCart }: RotondaConciergeProps)
   };
 
   return (
-    <div className="fixed right-4 bottom-4 z-50 sm:right-6 sm:bottom-6">
+    <div className="fixed right-5 bottom-16 z-50 sm:right-8 sm:bottom-20">
       {/* Chat Panel */}
       <div
         className={`mb-3 flex w-[calc(100vw-2rem)] origin-bottom-right flex-col overflow-hidden rounded-2xl border border-[#e2bc73]/35 bg-[#0c0805]/95 shadow-[0_24px_70px_rgba(0,0,0,0.85)] backdrop-blur-xl transition-all duration-300 sm:w-[400px] ${
