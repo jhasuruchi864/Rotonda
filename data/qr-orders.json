@@ -1,0 +1,170 @@
+{
+  "tableQRs": [
+    {
+      "tableId": "T3",
+      "tableName": "Marble Ring 3",
+      "capacity": 4,
+      "zone": "indoor",
+      "token": "4c2bcaf7304ebcea",
+      "active": true,
+      "createdAt": "2026-12-10T12:27:32.191Z"
+    },
+    {
+      "tableId": "T7",
+      "tableName": "Chef's Private Salon",
+      "capacity": 8,
+      "zone": "private",
+      "token": "b0f0738151dc7bee",
+      "active": true,
+      "createdAt": "2026-12-10T12:32:20.288Z"
+    },
+    {
+      "tableId": "T8",
+      "tableName": "velvet Wine Vault",
+      "capacity": 6,
+      "zone": "private",
+      "token": "1c5ff16e2460958e",
+      "active": true,
+      "createdAt": "2026-12-10T12:32:22.658Z"
+    },
+    {
+      "tableId": "T4",
+      "tableName": "Chandelier Booth",
+      "capacity": 6,
+      "zone": "indoor",
+      "token": "70577795c857fa3e",
+      "active": false,
+      "createdAt": "2026-12-10T12:32:24.159Z"
+    },
+    {
+      "tableId": "T2",
+      "tableName": "Marble Ring 2",
+      "capacity": 4,
+      "zone": "indoor",
+      "token": "5f560ea71c202d54",
+      "active": true,
+      "createdAt": "2026-12-10T12:32:25.288Z"
+    },
+    {
+      "tableId": "T1",
+      "tableName": "Marble Ring 1",
+      "capacity": 2,
+      "zone": "indoor",
+      "token": "5c9f8639f8b91703",
+      "active": true,
+      "createdAt": "2026-12-10T12:32:26.277Z"
+    },
+    {
+      "tableId": "T5",
+      "tableName": "Terrace Alcove 1",
+      "capacity": 2,
+      "zone": "outdoor",
+      "token": "c6db3dd2e502374b",
+      "active": true,
+      "createdAt": "2026-12-10T12:32:27.403Z"
+    },
+    {
+      "tableId": "T6",
+      "tableName": "Terrace Alcove 2",
+      "capacity": 4,
+      "zone": "outdoor",
+      "token": "8d37051f7078ef91",
+      "active": true,
+      "createdAt": "2026-12-10T12:32:29.286Z"
+    }
+  ],
+  "orders": [
+    {
+      "id": "ORD-JT5WGN",
+      "tableId": "T3",
+      "tableName": "Marble Ring 3",
+      "token": "4c2bcaf7304ebcea",
+      "items": [
+        {
+          "dishId": "pizza",
+          "name": "Artisanal Pepperoni Pizza",
+          "price": 21,
+          "quantity": 1
+        }
+      ],
+      "instructions": "",
+      "subtotal": 21,
+      "tax": 1.68,
+      "total": 22.68,
+      "status": "RECEIVED",
+      "createdAt": "2026-12-10T12:27:54.215Z",
+      "updatedAt": "2026-12-10T12:27:54.215Z"
+    },
+    {
+      "id": "ORD-YP3V4Y",
+      "tableId": "T3",
+      "tableName": "Marble Ring 3",
+      "token": "4c2bcaf7304ebcea",
+      "items": [
+        {
+          "dishId": "pizza",
+          "name": "Artisanal Pepperoni Pizza",
+          "price": 21,
+          "quantity": 1
+        }
+      ],
+      "instructions": "",
+      "subtotal": 21,
+      "tax": 1.68,
+      "total": 22.68,
+      "status": "RECEIVED",
+      "createdAt": "2026-12-10T12:28:07.179Z",
+      "updatedAt": "2026-12-10T12:28:07.179Z"
+    },
+    {
+      "id": "ORD-9AFTZG",
+      "tableId": "T3",
+      "tableName": "Marble Ring 3",
+      "token": "4c2bcaf7304ebcea",
+      "items": [
+        {
+          "dishId": "dessert",
+          "name": "Molten Chocolate Lava Cake",
+          "price": 16.5,
+          "quantity": 1
+        }
+      ],
+      "instructions": "",
+      "subtotal": 16.5,
+      "tax": 1.32,
+      "total": 17.82,
+      "status": "CONFIRMED",
+      "createdAt": "2026-12-10T12:28:25.534Z",
+      "updatedAt": "2026-12-10T12:32:19.084Z"
+    },
+    {
+      "id": "ORD-8JRFKY",
+      "tableId": "T5",
+      "tableName": "Terrace Alcove 1",
+      "token": "c6db3dd2e502374b",
+      "items": [
+        {
+          "dishId": "pizza",
+          "name": "Artisanal Pepperoni Pizza",
+          "price": 21,
+          "quantity": 1
+        }
+      ],
+      "instructions": "",
+      "subtotal": 21,
+      "tax": 1.68,
+      "total": 22.68,
+      "status": "RECEIVED",
+      "createdAt": "2026-12-10T12:32:38.423Z",
+      "updatedAt": "2026-12-10T12:32:38.423Z"
+    }
+  ],
+  "menuAvailability": {
+    "burger": true,
+    "pizza": true,
+    "pasta": true,
+    "sushi": true,
+    "biryani": true,
+    "dessert": true
+  }
+}
