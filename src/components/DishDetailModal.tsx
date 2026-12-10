@@ -4,6 +4,7 @@ import React from "react";
 import Image from "next/image";
 import { X, Clock, Flame, Wine, Plus, Minus, ShoppingBag } from "lucide-react";
 import { Dish } from "@/data/dishes";
+import DishReviewsPanel from "@/components/DishReviewsPanel";
 
 interface DishDetailModalProps {
   dish: Dish | null;
@@ -44,7 +45,7 @@ export default function DishDetailModal({
         onClick={onClose}
       />
 
-      <div className="relative z-10 grid w-full max-w-3xl overflow-hidden rounded-3xl border border-[#e2bc73]/30 bg-[#150d09] shadow-[0_32px_90px_rgba(0,0,0,0.75)] md:grid-cols-12">
+      <div className="relative z-10 grid max-h-[85vh] w-full max-w-3xl overflow-y-auto rounded-3xl border border-[#e2bc73]/30 bg-[#150d09] shadow-[0_32px_90px_rgba(0,0,0,0.75)] md:grid-cols-12">
         <button
           type="button"
           onClick={onClose}
@@ -177,6 +178,7 @@ export default function DishDetailModal({
               </button>
             </div>
           </div>
+          <DishReviewsPanel dishId={dish.id} />
         </div>
       </div>
     </div>
