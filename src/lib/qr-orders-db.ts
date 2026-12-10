@@ -44,7 +44,10 @@ export interface QrOrder {
   instructions: string;
   subtotal: number;
   tax: number;
+  discountAmount?: number;
   total: number;
+  memberEmail?: string;
+  appliedCouponCode?: string;
   status: OrderStatus;
   estimatedPrepMinutes?: number;
   statusHistory?: StatusHistoryEntry[];

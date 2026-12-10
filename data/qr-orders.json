@@ -91,9 +91,15 @@
       "subtotal": 21,
       "tax": 1.68,
       "total": 22.68,
-      "status": "RECEIVED",
+      "status": "CONFIRMED",
       "createdAt": "2026-12-10T12:27:54.215Z",
-      "updatedAt": "2026-12-10T12:27:54.215Z"
+      "updatedAt": "2026-12-10T14:13:51.900Z",
+      "statusHistory": [
+        {
+          "status": "CONFIRMED",
+          "timestamp": "2026-12-10T14:13:51.900Z"
+        }
+      ]
     },
     {
       "id": "ORD-YP3V4Y",
@@ -112,9 +118,23 @@
       "subtotal": 21,
       "tax": 1.68,
       "total": 22.68,
-      "status": "RECEIVED",
+      "status": "READY",
       "createdAt": "2026-12-10T12:28:07.179Z",
-      "updatedAt": "2026-12-10T12:28:07.179Z"
+      "updatedAt": "2026-12-10T14:13:32.369Z",
+      "statusHistory": [
+        {
+          "status": "CONFIRMED",
+          "timestamp": "2026-12-10T14:12:46.144Z"
+        },
+        {
+          "status": "PREPARING",
+          "timestamp": "2026-12-10T14:13:26.151Z"
+        },
+        {
+          "status": "READY",
+          "timestamp": "2026-12-10T14:13:32.369Z"
+        }
+      ]
     },
     {
       "id": "ORD-9AFTZG",
@@ -133,9 +153,9 @@
       "subtotal": 16.5,
       "tax": 1.32,
       "total": 17.82,
-      "status": "READY",
+      "status": "SERVED",
       "createdAt": "2026-12-10T12:28:25.534Z",
-      "updatedAt": "2026-12-10T13:22:36.711Z",
+      "updatedAt": "2026-12-10T14:13:07.633Z",
       "statusHistory": [
         {
           "status": "PREPARING",
@@ -148,6 +168,10 @@
         {
           "status": "READY",
           "timestamp": "2026-12-10T13:22:36.711Z"
+        },
+        {
+          "status": "SERVED",
+          "timestamp": "2026-12-10T14:13:07.633Z"
         }
       ]
     },
