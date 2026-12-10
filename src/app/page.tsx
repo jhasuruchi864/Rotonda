@@ -9,6 +9,7 @@ import AboutSection from "@/components/AboutSection";
 import ReservationSection from "@/components/ReservationSection";
 import DishDetailModal from "@/components/DishDetailModal";
 import CartDrawer, { CartItem } from "@/components/CartDrawer";
+import RotondaConcierge from "@/components/RotondaConcierge";
 import { DISHES, Dish } from "@/data/dishes";
 
 export default function HomePage() {
@@ -146,6 +147,8 @@ export default function HomePage() {
         onRemoveItem={handleRemoveItem}
         onClearCart={handleClearCart}
       />
+
+      <RotondaConcierge onAddToCart={handleAddToCart} />
     </div>
   );
 }
