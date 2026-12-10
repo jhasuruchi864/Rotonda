@@ -1,0 +1,32 @@
+[
+  {
+    "id": "RTD-RBZAQ8",
+    "tableId": "T5",
+    "tableName": "Terrace Alcove 1",
+    "date": "2026-12-11",
+    "time": "7:30 PM",
+    "guests": 2,
+    "zone": "outdoor",
+    "occasion": "Anniversary",
+    "specialRequests": "",
+    "guestName": "krish",
+    "guestEmail": "jhasuruchi864@gmail.com",
+    "status": "CONFIRMED",
+    "createdAt": "2026-12-10T12:26:24.056Z"
+  },
+  {
+    "id": "RTD-3XD82W",
+    "tableId": "T8",
+    "tableName": "velvet Wine Vault",
+    "date": "2026-12-11",
+    "time": "7:30 PM",
+    "guests": 2,
+    "zone": "private",
+    "occasion": "None",
+    "specialRequests": "",
+    "guestName": "ppppp",
+    "guestEmail": "jhasuruchi864@gmail.com",
+    "status": "CONFIRMED",
+    "createdAt": "2026-12-10T12:46:12.635Z"
+  }
+]
