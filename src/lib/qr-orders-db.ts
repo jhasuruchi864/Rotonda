@@ -9,7 +9,13 @@ export type OrderStatus =
   | "CONFIRMED"
   | "PREPARING"
   | "READY"
-  | "SERVED";
+  | "SERVED"
+  | "CANCELLED";
+
+export interface StatusHistoryEntry {
+  status: OrderStatus;
+  timestamp: string;
+}
 
 export interface TableQR {
   tableId: string;
@@ -33,12 +39,15 @@ export interface QrOrder {
   tableId: string;
   tableName: string;
   token: string;
+  orderAccessToken?: string;
   items: QrOrderItem[];
   instructions: string;
   subtotal: number;
   tax: number;
   total: number;
   status: OrderStatus;
+  estimatedPrepMinutes?: number;
+  statusHistory?: StatusHistoryEntry[];
   createdAt: string;
   updatedAt: string;
 }

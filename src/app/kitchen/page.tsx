@@ -205,19 +205,30 @@ export default function KitchenAndQrAdminPage() {
                       )}
                     </div>
 
-                    <div className="mt-4 flex items-center justify-between border-t border-white/10 pt-3">
+                    <div className="mt-4 flex items-center justify-between gap-2 border-t border-white/10 pt-3">
                       <span className="text-sm font-semibold text-[#f7d996]">
                         ${order.total.toFixed(2)}
                       </span>
-                      {action && (
-                        <button
-                          type="button"
-                          onClick={() => updateOrderStatus(order.id, action.next)}
-                          className="cursor-pointer rounded-full bg-gradient-to-r from-[#f7d996] to-[#e5a93b] px-4 py-1.5 text-xs font-bold text-[#180e04] uppercase"
-                        >
-                          {action.label}
-                        </button>
-                      )}
+                      <div className="flex items-center gap-2">
+                        {order.status !== "SERVED" && order.status !== "CANCELLED" && (
+                          <button
+                            type="button"
+                            onClick={() => updateOrderStatus(order.id, "CANCELLED")}
+                            className="cursor-pointer rounded-full border border-red-400/40 bg-red-500/10 px-3 py-1.5 text-[11px] font-semibold text-red-200 uppercase"
+                          >
+                            Cancel
+                          </button>
+                        )}
+                        {action && (
+                          <button
+                            type="button"
+                            onClick={() => updateOrderStatus(order.id, action.next)}
+                            className="cursor-pointer rounded-full bg-gradient-to-r from-[#f7d996] to-[#e5a93b] px-4 py-1.5 text-xs font-bold text-[#180e04] uppercase"
+                          >
+                            {action.label}
+                          </button>
+                        )}
+                      </div>
                     </div>
                   </div>
                 );

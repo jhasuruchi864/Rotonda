@@ -4,6 +4,7 @@ import {
   QrOrder,
   QrOrderItem,
   generateOrderId,
+  generateQrToken,
   readQrStore,
   writeQrStore,
 } from "@/lib/qr-orders-db";
@@ -15,6 +16,8 @@ export async function GET(req: NextRequest) {
     const { searchParams } = new URL(req.url);
     const orderId = searchParams.get("orderId")?.trim();
     const token = searchParams.get("token")?.trim();
+    const access = searchParams.get("access")?.trim();
+    const tableToken = searchParams.get("tableToken")?.trim();
     const isKitchen = searchParams.get("kitchen") === "1";
     const isAdmin = searchParams.get("admin") === "1";
 
@@ -23,12 +26,21 @@ export async function GET(req: NextRequest) {
       (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
     );
 
-    if (orderId && token) {
-      const order = sorted.find((o) => o.id === orderId && o.token === token);
+    if (orderId && (token || access)) {
+      const order = sorted.find(
+        (o) =>
+          o.id === orderId &&
+          ((token && o.token === token) || (access && o.orderAccessToken === access))
+      );
       if (!order) {
-        return NextResponse.json({ error: "Order not found for this table." }, { status: 404 });
+        return NextResponse.json({ error: "Order not found or unauthorized." }, { status: 404 });
       }
       return NextResponse.json({ order });
+    }
+
+    if (tableToken) {
+      const tableOrders = sorted.filter((o) => o.token === tableToken);
+      return NextResponse.json({ orders: tableOrders });
     }
 
     if (isKitchen) {
@@ -114,17 +126,27 @@ export async function POST(req: NextRequest) {
     const total = Number((subtotal + tax).toFixed(2));
     const now = new Date().toISOString();
 
+    // Compute estimated prep time from actual dish prepTime values
+    const estimatedPrepMinutes = validatedItems.reduce((maxMin, item) => {
+      const dish = DISHES.find((d) => d.id === item.dishId);
+      const mins = dish ? parseInt(dish.prepTime, 10) || 15 : 15;
+      return Math.max(maxMin, mins);
+    }, 10);
+
     const order: QrOrder = {
       id: generateOrderId(),
       tableId: qr.tableId,
       tableName: qr.tableName,
       token: qr.token,
+      orderAccessToken: generateQrToken(),
       items: validatedItems,
       instructions,
       subtotal,
       tax,
       total,
       status: "RECEIVED",
+      estimatedPrepMinutes,
+      statusHistory: [{ status: "RECEIVED", timestamp: now }],
       createdAt: now,
       updatedAt: now,
     };

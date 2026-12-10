@@ -205,9 +205,21 @@ function QrOrderContent() {
                   Live Kitchen Status: {activeOrder.status}
                 </h2>
               </div>
-              <span className="text-sm font-semibold text-[#f7d996]">
-                Total: ${activeOrder.total.toFixed(2)}
-              </span>
+              <div className="flex items-center gap-3">
+                <span className="text-sm font-semibold text-[#f7d996]">
+                  Total: ${activeOrder.total.toFixed(2)}
+                </span>
+                <Link
+                  href={`/track?orderId=${encodeURIComponent(
+                    activeOrder.id
+                  )}&access=${encodeURIComponent(
+                    activeOrder.orderAccessToken || activeOrder.token
+                  )}`}
+                  className="rounded-full bg-gradient-to-r from-[#f7d996] to-[#e5a93b] px-4 py-1.5 text-xs font-bold text-[#180e04] uppercase"
+                >
+                  Track Live Order →
+                </Link>
+              </div>
             </div>
 
             <div className="mt-4 grid grid-cols-5 gap-2">

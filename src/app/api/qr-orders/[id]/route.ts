@@ -7,6 +7,7 @@ const ALLOWED_STATUSES = new Set<OrderStatus>([
   "PREPARING",
   "READY",
   "SERVED",
+  "CANCELLED",
 ]);
 
 export async function PATCH(
@@ -28,10 +29,21 @@ export async function PATCH(
       return NextResponse.json({ error: "Order not found." }, { status: 404 });
     }
 
+    const current = store.orders[idx];
+    if (current.status === status) {
+      return NextResponse.json({ order: current });
+    }
+
+    const now = new Date().toISOString();
+    const history = Array.isArray(current.statusHistory)
+      ? [...current.statusHistory, { status, timestamp: now }]
+      : [{ status, timestamp: now }];
+
     store.orders[idx] = {
-      ...store.orders[idx],
+      ...current,
       status,
-      updatedAt: new Date().toISOString(),
+      statusHistory: history,
+      updatedAt: now,
     };
     await writeQrStore(store);
 
