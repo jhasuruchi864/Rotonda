@@ -595,7 +595,7 @@ export default function RotondaHeroTable({
             role="region"
             aria-roledescription="interactive rotating dining table"
             aria-label={`Rotating ivory marble table, currently focused on ${activeDish.name}`}
-            className="relative aspect-square w-full max-w-[360px] touch-pan-y select-none sm:max-w-[520px] lg:max-w-[660px] xl:max-w-[720px] cursor-grab active:cursor-grabbing"
+            className="relative aspect-square w-full max-w-[320px] touch-pan-y select-none sm:max-w-[440px] lg:max-w-[540px] xl:max-w-[600px] cursor-grab active:cursor-grabbing"
           >
             {/* Soft Studio Floor Shadow beneath the Circular Table */}
             <div
@@ -624,32 +624,6 @@ export default function RotondaHeroTable({
                     "0 24px 50px rgba(0,0,0,0.65), inset 0 0 18px rgba(0,0,0,0.3)",
                 }}
               />
-            </div>
-
-            {/* Fluted Golden Pedestal & Glowing Base Rings */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute top-[62%] left-1/2 flex -translate-x-1/2 flex-col items-center"
-            >
-              {/* Pedestal Column */}
-              <div
-                className="h-24 w-36 rounded-b-xl border-x border-b border-[#f7d996]/40 shadow-[0_18px_40px_rgba(0,0,0,0.8)] sm:h-28 sm:w-44"
-                style={{
-                  background:
-                    "repeating-linear-gradient(90deg, #5c3d12 0px, #d9ab57 6px, #fff0c2 9px, #8c5f1e 12px, #5c3d12 16px)",
-                }}
-              />
-              {/* Pedestal Base Collar */}
-              <div
-                className="-mt-2 h-5 w-48 rounded-full border border-[#ffe8ad]/50 shadow-[0_10px_30px_rgba(229,169,59,0.35)] sm:w-56"
-                style={{
-                  background:
-                    "linear-gradient(180deg, #fce7b2 0%, #c89238 55%, #5c3d12 100%)",
-                }}
-              />
-              {/* Glowing Floor Orbital Rings */}
-              <div className="-mt-2 h-10 w-64 rounded-full border border-[#f7d996]/45 shadow-[0_0_28px_rgba(229,169,59,0.45)] sm:w-72" />
-              <div className="-mt-8 h-12 w-80 rounded-full border border-[#f7d996]/20 sm:w-96" />
             </div>
 
             {/* VISIBLY ROTATING OUTER IVORY MARBLE RING */}
