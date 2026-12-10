@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { Crown, ChefHat, Clock, LayoutGrid, X } from "lucide-react";
+import { Crown, ChefHat, Clock, LayoutGrid, Package, X } from "lucide-react";
 
 export default function QuickPortalMenu() {
   const [open, setOpen] = React.useState(false);
@@ -31,6 +31,13 @@ export default function QuickPortalMenu() {
           >
             <ChefHat className="h-4 w-4 text-[#e5a93b]" />
             <span>Kitchen &amp; QR Manager</span>
+          </Link>
+          <Link
+            href="/inventory"
+            className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-xs font-medium text-[#fcf7ee] transition hover:bg-[#e5a93b]/15 hover:text-[#f7d996]"
+          >
+            <Package className="h-4 w-4 text-[#e5a93b]" />
+            <span>Smart Inventory</span>
           </Link>
         </div>
       )}

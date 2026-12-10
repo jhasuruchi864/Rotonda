@@ -6,6 +6,11 @@ import {
   readLoyaltyStore,
   writeLoyaltyStore,
 } from "@/lib/loyalty-db";
+import {
+  readInventoryStore,
+  syncInventoryAlerts,
+  writeInventoryStore,
+} from "@/lib/inventory-db";
 
 const ALLOWED_STATUSES = new Set<OrderStatus>([
   "RECEIVED",
@@ -52,6 +57,70 @@ export async function PATCH(
       updatedAt: now,
     };
     await writeQrStore(store);
+
+    // Automatic inventory deduction on CONFIRMED / restoration on CANCELLED
+    if (status === "CONFIRMED" || status === "CANCELLED") {
+      const inv = await readInventoryStore();
+      const alreadyDeducted = inv.deductedOrderIds.includes(current.id);
+
+      if (status === "CONFIRMED" && !alreadyDeducted) {
+        let changed = false;
+        for (const item of current.items) {
+          const recipe = inv.recipes.find((r) => r.dishId === item.dishId);
+          if (!recipe) continue;
+          for (const reqIng of recipe.ingredients) {
+            const ing = inv.ingredients.find((i) => i.id === reqIng.ingredientId);
+            if (!ing) continue;
+            const deduct = Number((reqIng.quantity * item.quantity).toFixed(3));
+            ing.currentStock = Math.max(0, Number((ing.currentStock - deduct).toFixed(3)));
+            ing.updatedAt = now;
+            inv.transactions.unshift({
+              id: `STK-${Date.now()}-${ing.id}`,
+              ingredientId: ing.id,
+              ingredientName: ing.name,
+              quantityChanged: -deduct,
+              type: "ORDER_DEDUCTION",
+              reason: `Order ${current.id} (${item.quantity}x ${item.name})`,
+              staff: "Kitchen",
+              orderId: current.id,
+              createdAt: now,
+            });
+            changed = true;
+          }
+        }
+        if (changed) {
+          inv.deductedOrderIds.push(current.id);
+          syncInventoryAlerts(inv);
+          await writeInventoryStore(inv);
+        }
+      } else if (status === "CANCELLED" && alreadyDeducted) {
+        for (const item of current.items) {
+          const recipe = inv.recipes.find((r) => r.dishId === item.dishId);
+          if (!recipe) continue;
+          for (const reqIng of recipe.ingredients) {
+            const ing = inv.ingredients.find((i) => i.id === reqIng.ingredientId);
+            if (!ing) continue;
+            const restore = Number((reqIng.quantity * item.quantity).toFixed(3));
+            ing.currentStock = Number((ing.currentStock + restore).toFixed(3));
+            ing.updatedAt = now;
+            inv.transactions.unshift({
+              id: `STK-${Date.now()}-${ing.id}`,
+              ingredientId: ing.id,
+              ingredientName: ing.name,
+              quantityChanged: restore,
+              type: "ORDER_RESTORE",
+              reason: `Cancelled Order ${current.id}`,
+              staff: "Kitchen",
+              orderId: current.id,
+              createdAt: now,
+            });
+          }
+        }
+        inv.deductedOrderIds = inv.deductedOrderIds.filter((oid) => oid !== current.id);
+        syncInventoryAlerts(inv);
+        await writeInventoryStore(inv);
+      }
+    }
 
     // Award loyalty points automatically when order is SERVED
     if (status === "SERVED" && current.memberEmail) {
