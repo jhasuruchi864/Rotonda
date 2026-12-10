@@ -14,18 +14,18 @@
       "tableName": "Chef's Private Salon",
       "capacity": 8,
       "zone": "private",
-      "token": "b0f0738151dc7bee",
+      "token": "cd953c9ef398dc87",
       "active": true,
-      "createdAt": "2026-12-10T12:32:20.288Z"
+      "createdAt": "2026-12-10T13:18:26.083Z"
     },
     {
       "tableId": "T8",
       "tableName": "velvet Wine Vault",
       "capacity": 6,
       "zone": "private",
-      "token": "1c5ff16e2460958e",
+      "token": "7518ee5585945b98",
       "active": true,
-      "createdAt": "2026-12-10T12:32:22.658Z"
+      "createdAt": "2026-12-10T13:18:21.341Z"
     },
     {
       "tableId": "T4",
@@ -133,9 +133,23 @@
       "subtotal": 16.5,
       "tax": 1.32,
       "total": 17.82,
-      "status": "CONFIRMED",
+      "status": "READY",
       "createdAt": "2026-12-10T12:28:25.534Z",
-      "updatedAt": "2026-12-10T12:32:19.084Z"
+      "updatedAt": "2026-12-10T13:22:36.711Z",
+      "statusHistory": [
+        {
+          "status": "PREPARING",
+          "timestamp": "2026-12-10T13:22:28.381Z"
+        },
+        {
+          "status": "CANCELLED",
+          "timestamp": "2026-12-10T13:22:31.262Z"
+        },
+        {
+          "status": "READY",
+          "timestamp": "2026-12-10T13:22:36.711Z"
+        }
+      ]
     },
     {
       "id": "ORD-8JRFKY",
@@ -154,9 +168,27 @@
       "subtotal": 21,
       "tax": 1.68,
       "total": 22.68,
-      "status": "RECEIVED",
+      "status": "SERVED",
       "createdAt": "2026-12-10T12:32:38.423Z",
-      "updatedAt": "2026-12-10T12:32:38.423Z"
+      "updatedAt": "2026-12-10T13:18:08.374Z",
+      "statusHistory": [
+        {
+          "status": "CONFIRMED",
+          "timestamp": "2026-12-10T13:18:01.846Z"
+        },
+        {
+          "status": "PREPARING",
+          "timestamp": "2026-12-10T13:18:05.059Z"
+        },
+        {
+          "status": "READY",
+          "timestamp": "2026-12-10T13:18:06.881Z"
+        },
+        {
+          "status": "SERVED",
+          "timestamp": "2026-12-10T13:18:08.374Z"
+        }
+      ]
     }
   ],
   "menuAvailability": {
