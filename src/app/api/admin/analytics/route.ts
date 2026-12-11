@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { isAdminRequest } from "@/lib/admin-auth";
 import { readQrStore } from "@/lib/qr-orders-db";
 import { readReservations } from "@/lib/reservations-db";
 import { readLoyaltyStore } from "@/lib/loyalty-db";
@@ -7,9 +8,7 @@ import { readReviewsStore } from "@/lib/reviews-db";
 
 export async function GET(req: NextRequest) {
   try {
-    const expectedPasscode = process.env.ADMIN_PASSCODE || "ROTONDA-ADMIN";
-    const provided = req.headers.get("x-admin-passcode") || "";
-    if (provided !== expectedPasscode) {
+    if (!isAdminRequest(req)) {
       return NextResponse.json({ error: "Unauthorized admin access." }, { status: 401 });
     }
 

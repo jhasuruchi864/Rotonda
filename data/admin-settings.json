@@ -1,0 +1,15 @@
+{
+  "restaurantName": "ROTONDA",
+  "tagline": "Taste the Elegance",
+  "address": "420 Aurelia Promenade, Suite 8, Downtown",
+  "phone": "+1 (555) 284-9100",
+  "email": "concierge@rotonda-dining.example",
+  "openingHours": "Tue – Sun · 5:30 PM – 11:30 PM",
+  "taxRatePercent": 8,
+  "serviceChargePercent": 0,
+  "autoConfirmReservations": true,
+  "enableQrOrdering": true,
+  "enableAiConcierge": true,
+  "enableLoyaltyPoints": true,
+  "updatedAt": "2026-12-11T05:05:38.106Z"
+}

@@ -1,16 +1,14 @@
 "use client";
 
 import React from "react";
-import Link from "next/link";
+import AdminShell from "@/components/AdminShell";
 import {
   BarChart3,
-  Lock,
   TrendingUp,
   ShoppingBag,
   Users,
   Calendar,
   Star,
-  ArrowLeft,
 } from "lucide-react";
 
 interface AnalyticsData {
@@ -37,99 +35,32 @@ interface AnalyticsData {
 }
 
 export default function AdminAnalyticsPage() {
-  const [passcode, setPasscode] = React.useState("");
-  const [authorized, setAuthorized] = React.useState(false);
-  const [authError, setAuthError] = React.useState<string | null>(null);
-
   const [range, setRange] = React.useState<"daily" | "weekly" | "monthly" | "yearly" | "custom">("monthly");
   const [customStart, setCustomStart] = React.useState("");
   const [customEnd, setCustomEnd] = React.useState("");
   const [data, setData] = React.useState<AnalyticsData | null>(null);
-  const [loading, setLoading] = React.useState(false);
 
-  const fetchAnalytics = React.useCallback(
-    async (code: string) => {
-      setLoading(true);
-      setAuthError(null);
-      try {
-        const params = new URLSearchParams({ range });
-        if (range === "custom" && customStart && customEnd) {
-          params.set("start", customStart);
-          params.set("end", customEnd);
-        }
-        const res = await fetch(`/api/admin/analytics?${params.toString()}`, {
-          headers: { "x-admin-passcode": code },
-        });
-        const json = await res.json();
-        if (!res.ok) {
-          setAuthorized(false);
-          throw new Error(json?.error || "Unauthorized");
-        }
-        setAuthorized(true);
-        setData(json);
-      } catch (err) {
-        setAuthError(err instanceof Error ? err.message : "Access denied.");
-      } finally {
-        setLoading(false);
-      }
-    },
-    [range, customStart, customEnd]
-  );
+  const fetchAnalytics = React.useCallback(async () => {
+    const params = new URLSearchParams({ range });
+    if (range === "custom" && customStart && customEnd) {
+      params.set("start", customStart);
+      params.set("end", customEnd);
+    }
+    const res = await fetch(`/api/admin/analytics?${params.toString()}`);
+    if (res.ok) {
+      setData(await res.json());
+    }
+  }, [range, customStart, customEnd]);
 
   React.useEffect(() => {
-    if (authorized && passcode) {
-      fetchAnalytics(passcode);
-    }
-  }, [authorized, passcode, fetchAnalytics]);
-
-  if (!authorized) {
-    return (
-      <div className="flex min-h-screen flex-col items-center justify-center bg-[#0b0704] px-6 text-center text-[#fcf7ee]">
-        <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-full border border-[#e2bc73]/45 bg-[#e5a93b]/15 text-[#f7d996]">
-          <Lock className="h-6 w-6" />
-        </div>
-        <h1 className="font-editorial text-3xl text-[#f7d996]">
-          Rotonda Admin Analytics
-        </h1>
-        <p className="mt-2 max-w-sm text-xs text-white/65">
-          Enter your admin passcode to access business intelligence &amp; financial metrics.
-        </p>
-        <form
-          onSubmit={(e) => {
-            e.preventDefault();
-            fetchAnalytics(passcode);
-          }}
-          className="mt-6 w-full max-w-xs space-y-3"
-        >
-          <input
-            type="password"
-            value={passcode}
-            onChange={(e) => setPasscode(e.target.value)}
-            placeholder="Admin Passcode (default: ROTONDA-ADMIN)"
-            required
-            className="w-full rounded-xl border border-white/15 bg-black/50 px-4 py-2.5 text-sm text-[#fcf7ee] placeholder-white/40 focus:border-[#e5a93b] focus:outline-none"
-          />
-          {authError && <p className="text-xs text-red-300">{authError}</p>}
-          <button
-            type="submit"
-            disabled={loading}
-            className="w-full cursor-pointer rounded-full bg-gradient-to-r from-[#f7d996] to-[#e5a93b] py-2.5 text-xs font-bold tracking-wider text-[#180e04] uppercase"
-          >
-            {loading ? "Verifying..." : "Unlock Analytics"}
-          </button>
-        </form>
-        <Link href="/" className="mt-5 text-xs text-white/55 underline">
-          Return to Rotonda
-        </Link>
-      </div>
-    );
-  }
+    fetchAnalytics();
+  }, [fetchAnalytics]);
 
   const maxRev = Math.max(1, ...(data?.revenueSeries.map((d) => d.revenue) || [1]));
 
   return (
-    <div className="min-h-screen bg-[#0b0704] px-4 py-8 text-[#fcf7ee] sm:px-8">
-      <div className="mx-auto max-w-7xl space-y-8">
+    <AdminShell>
+      <div className="mx-auto max-w-6xl space-y-8">
         {/* Header */}
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#e2bc73]/25 pb-5">
           <div>
@@ -156,12 +87,6 @@ export default function AdminAnalyticsPage() {
                 {r}
               </button>
             ))}
-            <Link
-              href="/kitchen"
-              className="inline-flex items-center gap-1.5 rounded-full border border-white/20 px-4 py-1.5 text-xs text-white/80"
-            >
-              <ArrowLeft className="h-3.5 w-3.5" /> Kitchen / Admin
-            </Link>
           </div>
         </div>
 
@@ -182,7 +107,7 @@ export default function AdminAnalyticsPage() {
             />
             <button
               type="button"
-              onClick={() => fetchAnalytics(passcode)}
+              onClick={() => fetchAnalytics()}
               className="cursor-pointer rounded-full bg-[#e5a93b] px-4 py-1.5 font-bold text-[#180e04] uppercase"
             >
               Apply
@@ -280,6 +205,6 @@ export default function AdminAnalyticsPage() {
           </>
         )}
       </div>
-    </div>
+    </AdminShell>
   );
 }
